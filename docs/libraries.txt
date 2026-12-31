@@ -1,0 +1,7 @@
+laravel/framework ^13 (composer)
+tailwindcss (npm)
+@tailwindcss/vite (npm)
+vite (npm)
+laravel-vite-plugin (npm)
+alpinejs (npm)
+vercel-php 0.8.0 (runtime Vercel)

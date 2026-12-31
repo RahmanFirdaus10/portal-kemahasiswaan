@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Card — Portal Kemahasiswaan Politeknik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-gutter-sm">Card</h1>
+    <p class="font-body text-body-md text-on-surface-variant">
+      Wadah kartu membulat untuk berita kampus, profil UKM, pengumuman, dan item agenda kegiatan.
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">elevated</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+      Kartu standar dengan latar putih bersih di atas permukaan abu sangat muda, cocok untuk berita dan informasi statis.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-elevated -->
+      <article
+        data-component-id="card-elevated"
+        data-component-type="card"
+        data-component-variant="elevated"
+        class="bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md shadow-sm"
+      >
+        <header class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-primary" data-design-text-token="label-md">Berita Kampus</span>
+          <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Tim Robotika Politeknik Raih Juara Nasional</h3>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">12 Mei 2026</p>
+        </header>
+        <div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Delegasi UKM Robotika berhasil membawa pulang medali emas pada ajang Kontes Robot Indonesia tingkat nasional.
+          </p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">action</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+      Kartu dengan baris tombol aksi di bagian bawah, digunakan pada daftar UKM atau item pengumuman dengan tautan detail.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-action -->
+      <article
+        data-component-id="card-action"
+        data-component-type="card"
+        data-component-variant="action"
+        class="bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md shadow-sm"
+      >
+        <div class="flex flex-col gap-gutter-sm">
+          <header class="flex items-start justify-between gap-gutter-sm">
+            <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">UKM Robotika &amp; Otomasi</h3>
+            <span class="inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-md" data-design-text-token="label-md">Keilmuan</span>
+          </header>
+          <div>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+              Wadah pengembangan riset robotika, mikrokontroler, dan otomasi industri bagi mahasiswa lintas jurusan.
+            </p>
+          </div>
+        </div>
+        <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">120 Anggota</span>
+          <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+            <span data-design-text-token="label-lg">Lihat Detail</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">interactive</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+      Kartu yang seluruh permukaannya dapat diklik untuk navigasi ke halaman detail atau memicu aksi langsung.
+    </p>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg">
+      <!-- COMPONENT: card-interactive -->
+      <a
+        href="#"
+        data-component-id="card-interactive"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary"
+      >
+        <header class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Paduan Suara Mahasiswa</h3>
+          <p class="font-label text-label-md text-primary" data-design-text-token="label-md">Seni</p>
+        </header>
+        <div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Klik kartu ini untuk membuka profil lengkap dan jadwal latihan UKM.</p>
+        </div>
+      </a>
+
+      <!-- COMPONENT: card-interactive-2 -->
+      <div
+        role="button"
+        tabindex="0"
+        data-component-id="card-interactive-2"
+        data-component-type="card"
+        data-component-variant="interactive"
+        class="bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm transition-colors duration-state-change ease-state-change hover:border-primary hover:bg-surface-container-low focus-visible:outline focus-visible:outline-2 focus-visible:outline-primary cursor-pointer"
+      >
+        <header class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Laboratorium Terpadu</h3>
+          <p class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">Fasilitas Kampus</p>
+        </header>
+        <div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Dilengkapi perangkat praktikum standar industri untuk seluruh program studi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

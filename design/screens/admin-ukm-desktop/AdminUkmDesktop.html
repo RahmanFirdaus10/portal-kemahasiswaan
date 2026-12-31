@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Kelola UKM — Portal Kemahasiswaan Politeknik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Admin Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Panel Admin Kemahasiswaan</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Pengelolaan Data UKM</span>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-gutter-md shrink-0">
+          <span class="hidden sm:inline font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Admin: Staf Kemahasiswaan</span>
+          <a href="#" class="inline-flex shrink-0 whitespace-nowrap items-center gap-gutter-xs rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-2 font-label text-label-md text-on-surface hover:bg-surface-container">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">logout</span>
+            <span data-design-text-token="label-md">Keluar</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] mx-auto px-page-margin py-section w-full flex flex-col gap-gutter-xl">
+
+      <!-- Top Bar -->
+      <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Manajemen Data UKM</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Tambah, perbarui, atau hapus data Unit Kegiatan Mahasiswa yang tampil di portal publik.</p>
+        </div>
+        <button
+          type="button"
+          onclick="document.getElementById('nama-ukm').focus()"
+          data-component-id="button-with-icon"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          class="inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-gutter-sm rounded-md bg-primary text-on-primary px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-on-primary-container"
+        >
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">Tambah UKM</span>
+        </button>
+      </div>
+
+      <!-- Tabel UKM & Form Tambah UKM -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Tabel UKM -->
+        <section class="col-span-1 lg:col-span-8">
+          <div data-component-id="table-interactive" data-component-type="table" data-component-variant="interactive" class="bg-surface-container-lowest rounded-xl border border-outline-variant overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead class="bg-surface-container-low border-b border-outline-variant">
+                <tr>
+                  <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Nama UKM</span></th>
+                  <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Kategori</span></th>
+                  <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Ketua</span></th>
+                  <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant"><span data-design-text-token="label-md">Kontak</span></th>
+                  <th scope="col" class="px-gutter-md py-3.5 font-label text-label-md text-on-surface-variant text-right"><span data-design-text-token="label-md">Aksi</span></th>
+                </tr>
+              </thead>
+              <tbody id="admin-ukm-tbody" class="divide-y divide-outline-variant">
+                <tr class="hover:bg-surface-container-low/60">
+                  <td class="px-gutter-md py-4 font-title text-title-md text-on-surface"><span data-design-text-token="title-md">UKM Robotika &amp; Otomasi</span></td>
+                  <td class="px-gutter-md py-4"><span class="inline-flex rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-md" data-design-text-token="label-md">Keilmuan</span></td>
+                  <td class="px-gutter-md py-4 font-body text-body-md text-on-surface-variant"><span data-design-text-token="body-md">Rizky Pratama</span></td>
+                  <td class="px-gutter-md py-4 font-body text-body-md text-on-surface-variant tabular-nums"><span data-design-text-token="body-md">0812-3456-7890</span></td>
+                  <td class="px-gutter-md py-4 text-right">
+                    <div class="inline-flex items-center gap-gutter-sm">
+                      <button type="button" class="rounded-sm bg-surface-container-low border border-outline-variant px-3 py-1.5 font-label text-label-md text-on-surface hover:bg-surface-container"><span data-design-text-token="label-md">Edit</span></button>
+                      <button type="button" class="rounded-sm bg-error-container px-3 py-1.5 font-label text-label-md text-on-error-container hover:opacity-90"><span data-design-text-token="label-md">Hapus</span></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/60">
+                  <td class="px-gutter-md py-4 font-title text-title-md text-on-surface"><span data-design-text-token="title-md">UKM Basket Politeknik</span></td>
+                  <td class="px-gutter-md py-4"><span class="inline-flex rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-md" data-design-text-token="label-md">Olahraga</span></td>
+                  <td class="px-gutter-md py-4 font-body text-body-md text-on-surface-variant"><span data-design-text-token="body-md">Dimas Saputra</span></td>
+                  <td class="px-gutter-md py-4 font-body text-body-md text-on-surface-variant tabular-nums"><span data-design-text-token="body-md">0813-9876-5432</span></td>
+                  <td class="px-gutter-md py-4 text-right">
+                    <div class="inline-flex items-center gap-gutter-sm">
+                      <button type="button" class="rounded-sm bg-surface-container-low border border-outline-variant px-3 py-1.5 font-label text-label-md text-on-surface hover:bg-surface-container"><span data-design-text-token="label-md">Edit</span></button>
+                      <button type="button" class="rounded-sm bg-error-container px-3 py-1.5 font-label text-label-md text-on-error-container hover:opacity-90"><span data-design-text-token="label-md">Hapus</span></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/60">
+                  <td class="px-gutter-md py-4 font-title text-title-md text-on-surface"><span data-design-text-token="title-md">Paduan Suara Mahasiswa</span></td>
+                  <td class="px-gutter-md py-4"><span class="inline-flex rounded-full bg-tertiary-container text-on-tertiary-container px-2.5 py-0.5 font-label text-label-md" data-design-text-token="label-md">Seni</span></td>
+                  <td class="px-gutter-md py-4 font-body text-body-md text-on-surface-variant"><span data-design-text-token="body-md">Nadia Kusuma</span></td>
+                  <td class="px-gutter-md py-4 font-body text-body-md text-on-surface-variant tabular-nums"><span data-design-text-token="body-md">0856-1122-3344</span></td>
+                  <td class="px-gutter-md py-4 text-right">
+                    <div class="inline-flex items-center gap-gutter-sm">
+                      <button type="button" class="rounded-sm bg-surface-container-low border border-outline-variant px-3 py-1.5 font-label text-label-md text-on-surface hover:bg-surface-container"><span data-design-text-token="label-md">Edit</span></button>
+                      <button type="button" class="rounded-sm bg-error-container px-3 py-1.5 font-label text-label-md text-on-error-container hover:opacity-90"><span data-design-text-token="label-md">Hapus</span></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/60">
+                  <td class="px-gutter-md py-4 font-title text-title-md text-on-surface"><span data-design-text-token="title-md">UKM Kerohanian Islam</span></td>
+                  <td class="px-gutter-md py-4"><span class="inline-flex rounded-full bg-warning-container text-on-warning-container px-2.5 py-0.5 font-label text-label-md" data-design-text-token="label-md">Kerohanian</span></td>
+                  <td class="px-gutter-md py-4 font-body text-body-md text-on-surface-variant"><span data-design-text-token="body-md">Ahmad Fauzan</span></td>
+                  <td class="px-gutter-md py-4 font-body text-body-md text-on-surface-variant tabular-nums"><span data-design-text-token="body-md">0821-4455-6677</span></td>
+                  <td class="px-gutter-md py-4 text-right">
+                    <div class="inline-flex items-center gap-gutter-sm">
+                      <button type="button" class="rounded-sm bg-surface-container-low border border-outline-variant px-3 py-1.5 font-label text-label-md text-on-surface hover:bg-surface-container"><span data-design-text-token="label-md">Edit</span></button>
+                      <button type="button" class="rounded-sm bg-error-container px-3 py-1.5 font-label text-label-md text-on-error-container hover:opacity-90"><span data-design-text-token="label-md">Hapus</span></button>
+                    </div>
+                  </td>
+                </tr>
+                <tr class="hover:bg-surface-container-low/60">
+                  <td class="px-gutter-md py-4 font-title text-title-md text-on-surface"><span data-design-text-token="title-md">KSR PMI Unit Politeknik</span></td>
+                  <td class="px-gutter-md py-4"><span class="inline-flex rounded-full bg-success-container text-on-success-container px-2.5 py-0.5 font-label text-label-md" data-design-text-token="label-md">Sosial</span></td>
+                  <td class="px-gutter-md py-4 font-body text-body-md text-on-surface-variant"><span data-design-text-token="body-md">Siti Rahmawati</span></td>
+                  <td class="px-gutter-md py-4 font-body text-body-md text-on-surface-variant tabular-nums"><span data-design-text-token="body-md">0877-8899-0011</span></td>
+                  <td class="px-gutter-md py-4 text-right">
+                    <div class="inline-flex items-center gap-gutter-sm">
+                      <button type="button" class="rounded-sm bg-surface-container-low border border-outline-variant px-3 py-1.5 font-label text-label-md text-on-surface hover:bg-surface-container"><span data-design-text-token="label-md">Edit</span></button>
+                      <button type="button" class="rounded-sm bg-error-container px-3 py-1.5 font-label text-label-md text-on-error-container hover:opacity-90"><span data-design-text-token="label-md">Hapus</span></button>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- Form Tambah UKM -->
+        <aside class="col-span-1 lg:col-span-4 bg-surface-container-lowest rounded-xl border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Form Tambah UKM</h2>
+          <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Nama UKM</span>
+              <input id="nama-ukm" type="text" placeholder="Contoh: UKM Fotografi Lensa" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kategori</span>
+              <select class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+                <option>Olahraga</option>
+                <option>Seni</option>
+                <option>Keilmuan</option>
+                <option>Kerohanian</option>
+                <option>Sosial</option>
+              </select>
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Nama Ketua</span>
+              <input type="text" placeholder="Nama lengkap ketua UKM" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kontak (WhatsApp / Email)</span>
+              <input type="text" placeholder="08xx-xxxx-xxxx" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Jadwal Rutin</span>
+              <input type="text" placeholder="Contoh: Kamis, 16.00 WIB" class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Deskripsi Singkat</span>
+              <textarea rows="3" placeholder="Jelaskan fokus kegiatan UKM..." class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20"></textarea>
+            </label>
+
+            <button
+              type="submit"
+              data-component-id="button-primary"
+              data-component-type="button"
+              data-component-variant="primary"
+              class="w-full inline-flex items-center justify-center rounded-md bg-primary text-on-primary px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-on-primary-container"
+            >
+              <span data-design-text-token="label-lg">Simpan Data UKM</span>
+            </button>
+          </form>
+        </aside>
+
+      </div>
+
+    </main>
+
+  </div>
+</body>
+</html>

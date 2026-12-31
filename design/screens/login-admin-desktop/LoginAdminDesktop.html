@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login Admin — Portal Kemahasiswaan Politeknik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col justify-between p-gutter-xl">
+
+    <header class="max-w-[1280px] mx-auto w-full flex items-center justify-between">
+      <a href="#" class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+        </div>
+        <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Kemahasiswaan Politeknik</span>
+      </a>
+      <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+        <span>Kembali ke Beranda</span>
+      </a>
+    </header>
+
+    <main class="flex items-center justify-center py-section">
+      <div class="w-full max-w-md bg-surface-container-lowest rounded-xl border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg shadow-sm">
+        <div class="flex flex-col gap-gutter-xs text-center">
+          <div class="w-12 h-12 rounded-lg bg-primary-container text-on-primary-container flex items-center justify-center mx-auto mb-gutter-xs">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Login Admin Kemahasiswaan</h1>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Masuk untuk mengelola data UKM, agenda kegiatan, dan informasi kampus.
+          </p>
+        </div>
+
+        <form class="flex flex-col gap-gutter-md" onsubmit="return false;">
+          <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Admin</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+              <input
+                type="email"
+                placeholder="admin@politeknik.ac.id"
+                value="admin@politeknik.ac.id"
+                class="w-full rounded-md border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
+              >
+            </div>
+          </label>
+
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kata Sandi</span>
+            <div class="relative flex items-center">
+              <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">lock</span>
+              <input
+                id="password-input"
+                type="password"
+                placeholder="Masukkan kata sandi"
+                value="••••••••••••"
+                class="w-full rounded-md border border-outline-variant bg-surface-container-lowest pl-10 pr-10 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20"
+              >
+              <button
+                type="button"
+                id="toggle-pw"
+                aria-label="Tampilkan kata sandi"
+                class="absolute right-3 text-on-surface-variant hover:text-on-surface"
+              >
+                <span class="material-symbols-outlined text-[20px]" aria-hidden="true">visibility</span>
+              </button>
+            </div>
+          </label>
+
+          <div class="flex items-center justify-between">
+            <label class="inline-flex items-center gap-gutter-xs cursor-pointer">
+              <input type="checkbox" checked class="rounded-sm border-outline-variant text-primary focus:ring-primary">
+              <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Ingat sesi saya</span>
+            </label>
+            <a href="#" class="font-label text-label-md text-primary hover:underline" data-design-text-token="label-md">Lupa kata sandi?</a>
+          </div>
+
+          <button
+            type="submit"
+            data-component-id="button-primary"
+            data-component-type="button"
+            data-component-variant="primary"
+            class="w-full inline-flex items-center justify-center rounded-md bg-primary text-on-primary px-gutter-lg py-3 font-label text-label-lg transition-colors duration-state-change hover:bg-on-primary-container"
+          >
+            <span data-design-text-token="label-lg">Masuk ke Dashboard</span>
+          </button>
+        </form>
+      </div>
+    </main>
+
+    <footer class="text-center">
+      <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">© 2026 Bagian Kemahasiswaan Politeknik</span>
+    </footer>
+
+  </div>
+
+  <script>
+    const pw = document.getElementById('password-input');
+    const toggle = document.getElementById('toggle-pw');
+    toggle.addEventListener('click', () => {
+      pw.type = pw.type === 'password' ? 'text' : 'password';
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direktori UKM Mobile — Portal Kemahasiswaan Politeknik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-[390px] mx-auto bg-surface">
+
+    <!-- Mobile Navbar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <a href="#" class="flex items-center gap-gutter-sm min-h-11">
+          <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Kemahasiswaan</span>
+        </a>
+        <button type="button" id="menu-btn" aria-label="Buka menu navigasi" class="w-11 h-11 rounded-md bg-surface-container-low border border-outline-variant flex items-center justify-center text-on-surface">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+        </button>
+      </div>
+      <nav id="mobile-nav" class="hidden border-t border-outline-variant bg-surface-container-lowest px-gutter-md py-gutter-sm flex flex-col gap-gutter-xs" aria-label="Navigasi mobile">
+        <a href="#" class="min-h-11 flex items-center font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Beranda</a>
+        <a href="#" class="min-h-11 flex items-center font-label text-label-lg text-primary" data-design-text-token="label-lg">Direktori UKM</a>
+        <a href="#" class="min-h-11 flex items-center font-label text-label-lg text-on-surface-variant" data-design-text-token="label-lg">Agenda</a>
+        <a href="#" class="min-h-11 flex items-center font-label text-label-lg text-primary border-t border-outline-variant pt-gutter-xs mt-gutter-xs" data-design-text-token="label-lg">Login Admin</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Direktori UKM</h1>
+        <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Cari dan jelajahi unit kegiatan mahasiswa sesuai minat Anda.</p>
+      </section>
+
+      <!-- Search & Filter -->
+      <section class="flex flex-col gap-gutter-sm">
+        <label class="relative flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input
+            id="ukm-search-mobile"
+            type="search"
+            placeholder="Cari nama UKM..."
+            class="w-full min-h-11 rounded-md border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-2 focus:ring-primary/20"
+          >
+        </label>
+
+        <div class="flex items-center gap-gutter-xs overflow-x-auto pb-1" role="group" aria-label="Filter kategori UKM">
+          <button type="button" data-filter="Semua" class="m-filter-btn shrink-0 min-h-11 inline-flex items-center rounded-full bg-primary text-on-primary px-4 font-label text-label-md"><span data-design-text-token="label-md">Semua</span></button>
+          <button type="button" data-filter="Olahraga" class="m-filter-btn shrink-0 min-h-11 inline-flex items-center rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant px-4 font-label text-label-md"><span data-design-text-token="label-md">Olahraga</span></button>
+          <button type="button" data-filter="Seni" class="m-filter-btn shrink-0 min-h-11 inline-flex items-center rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant px-4 font-label text-label-md"><span data-design-text-token="label-md">Seni</span></button>
+          <button type="button" data-filter="Keilmuan" class="m-filter-btn shrink-0 min-h-11 inline-flex items-center rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant px-4 font-label text-label-md"><span data-design-text-token="label-md">Keilmuan</span></button>
+          <button type="button" data-filter="Kerohanian" class="m-filter-btn shrink-0 min-h-11 inline-flex items-center rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant px-4 font-label text-label-md"><span data-design-text-token="label-md">Kerohanian</span></button>
+          <button type="button" data-filter="Sosial" class="m-filter-btn shrink-0 min-h-11 inline-flex items-center rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant px-4 font-label text-label-md"><span data-design-text-token="label-md">Sosial</span></button>
+        </div>
+      </section>
+
+      <!-- Cards -->
+      <section class="flex flex-col gap-gutter-md">
+        <article data-category="Keilmuan" class="m-ukm-card bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">UKM Robotika &amp; Otomasi</h2>
+            <span class="shrink-0 rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Keilmuan</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Riset robotika, mikrokontroler, dan kompetisi teknologi nasional.</p>
+          <div class="pt-gutter-xs border-t border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">120 Anggota</span>
+            <a href="#" class="font-label text-label-md text-primary" data-design-text-token="label-md">Lihat Detail →</a>
+          </div>
+        </article>
+
+        <article data-category="Olahraga" class="m-ukm-card bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">UKM Basket Politeknik</h2>
+            <span class="shrink-0 rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Olahraga</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Pembinaan atlet basket putra dan putri untuk liga mahasiswa.</p>
+          <div class="pt-gutter-xs border-t border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">85 Anggota</span>
+            <a href="#" class="font-label text-label-md text-primary" data-design-text-token="label-md">Lihat Detail →</a>
+          </div>
+        </article>
+
+        <article data-category="Seni" class="m-ukm-card bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Paduan Suara Mahasiswa</h2>
+            <span class="shrink-0 rounded-full bg-tertiary-container text-on-tertiary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Seni</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Latihan vokal dan paduan suara untuk acara resmi kampus.</p>
+          <div class="pt-gutter-xs border-t border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">64 Anggota</span>
+            <a href="#" class="font-label text-label-md text-primary" data-design-text-token="label-md">Lihat Detail →</a>
+          </div>
+        </article>
+
+        <article data-category="Kerohanian" class="m-ukm-card bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">UKM Kerohanian Islam</h2>
+            <span class="shrink-0 rounded-full bg-warning-container text-on-warning-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Kerohanian</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Kajian keislaman rutin dan mentoring mahasiswa baru.</p>
+          <div class="pt-gutter-xs border-t border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">150 Anggota</span>
+            <a href="#" class="font-label text-label-md text-primary" data-design-text-token="label-md">Lihat Detail →</a>
+          </div>
+        </article>
+
+        <article data-category="Sosial" class="m-ukm-card bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <h2 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">KSR PMI Unit Politeknik</h2>
+            <span class="shrink-0 rounded-full bg-success-container text-on-success-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Sosial</span>
+          </div>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Sukarelawan pertolongan pertama dan aksi donor darah kampus.</p>
+          <div class="pt-gutter-xs border-t border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-sm text-on-surface-variant tabular-nums" data-design-text-token="label-sm">72 Anggota</span>
+            <a href="#" class="font-label text-label-md text-primary" data-design-text-token="label-md">Lihat Detail →</a>
+          </div>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Mobile Footer (Shell Parity) -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant px-gutter-md py-gutter-lg flex flex-col gap-gutter-xs text-center">
+      <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Portal Kemahasiswaan Politeknik</span>
+      <span class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">kemahasiswaan@politeknik.ac.id</span>
+      <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">© 2026 Bagian Kemahasiswaan Politeknik</span>
+    </footer>
+
+  </div>
+  <script>
+    document.getElementById('menu-btn').addEventListener('click', () => {
+      document.getElementById('mobile-nav').classList.toggle('hidden');
+    });
+    const mBtns = document.querySelectorAll('.m-filter-btn');
+    const mCards = document.querySelectorAll('.m-ukm-card');
+    const mSearch = document.getElementById('ukm-search-mobile');
+    let mCat = 'Semua';
+    function applyMobileFilter() {
+      const q = (mSearch.value || '').toLowerCase();
+      mCards.forEach(c => {
+        const okCat = mCat === 'Semua' || c.getAttribute('data-category') === mCat;
+        const okText = c.textContent.toLowerCase().includes(q);
+        c.classList.toggle('hidden', !(okCat && okText));
+      });
+    }
+    mBtns.forEach(b => b.addEventListener('click', () => {
+      mCat = b.getAttribute('data-filter');
+      mBtns.forEach(x => {
+        x.className = x === b
+          ? 'm-filter-btn shrink-0 min-h-11 inline-flex items-center rounded-full bg-primary text-on-primary px-4 font-label text-label-md'
+          : 'm-filter-btn shrink-0 min-h-11 inline-flex items-center rounded-full bg-surface-container-lowest text-on-surface-variant border border-outline-variant px-4 font-label text-label-md';
+      });
+      applyMobileFilter();
+    }));
+    mSearch.addEventListener('input', applyMobileFilter);
+  </script>
+</body>
+</html>

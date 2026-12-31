@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Direktori UKM — Portal Kemahasiswaan Politeknik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="#" class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Kemahasiswaan</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Politeknik Negeri</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Navigasi utama">
+          <a href="#" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Beranda</a>
+          <a href="#" class="font-label text-label-lg text-primary border-b-2 border-primary py-1" data-design-text-token="label-lg">Direktori UKM</a>
+          <a href="#" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Agenda</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a
+            href="#"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-gutter-xs rounded-md bg-surface-container-lowest text-primary border border-outline-variant px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container/40"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg">Login Admin</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] mx-auto px-page-margin py-section w-full flex flex-col gap-gutter-xl">
+
+      <!-- Page Header -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Direktori Unit Kegiatan Mahasiswa</h1>
+        <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+          Temukan komunitas mahasiswa sesuai minat, bakat, dan bidang keilmuan Anda di Politeknik.
+        </p>
+      </section>
+
+      <!-- Search & Filter Kategori -->
+      <section class="bg-surface-container-lowest rounded-xl border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="grid grid-cols-12 gap-gutter-md items-center">
+          <div class="col-span-5">
+            <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="flex flex-col gap-gutter-xs">
+              <span class="sr-only">Cari UKM</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+                <input
+                  id="ukm-search"
+                  type="search"
+                  placeholder="Cari nama UKM, minat, atau kegiatan..."
+                  class="w-full rounded-md border border-outline-variant bg-surface pl-10 pr-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
+                >
+              </div>
+            </label>
+          </div>
+          <div class="col-span-7 flex flex-wrap items-center justify-end gap-gutter-sm" role="group" aria-label="Filter kategori UKM">
+            <button type="button" data-filter="Semua" class="filter-btn rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Semua</span>
+            </button>
+            <button type="button" data-filter="Olahraga" class="filter-btn rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant px-gutter-md py-2 font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Olahraga</span>
+            </button>
+            <button type="button" data-filter="Seni" class="filter-btn rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant px-gutter-md py-2 font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Seni</span>
+            </button>
+            <button type="button" data-filter="Keilmuan" class="filter-btn rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant px-gutter-md py-2 font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Keilmuan</span>
+            </button>
+            <button type="button" data-filter="Kerohanian" class="filter-btn rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant px-gutter-md py-2 font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Kerohanian</span>
+            </button>
+            <button type="button" data-filter="Sosial" class="filter-btn rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant px-gutter-md py-2 font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+              <span data-design-text-token="label-md">Sosial</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Grid Kartu UKM -->
+      <section id="ukm-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <article data-category="Keilmuan" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="ukm-card bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">UKM Robotika &amp; Otomasi</h2>
+              <span class="inline-flex shrink-0 rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-md" data-design-text-token="label-md">Keilmuan</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Wadah riset robotika, mikrokontroler, dan persiapan Kontes Robot Indonesia tingkat nasional.</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">120 Anggota</span>
+            <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
+              <span>Lihat Detail</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article data-category="Olahraga" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="ukm-card bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">UKM Basket Politeknik</h2>
+              <span class="inline-flex shrink-0 rounded-full bg-secondary-container text-on-secondary-container px-3 py-1 font-label text-label-md" data-design-text-token="label-md">Olahraga</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Pembinaan atlet mahasiswa putra dan putri untuk liga mahasiswa regional dan kejuaraan antar kampus.</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">85 Anggota</span>
+            <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
+              <span>Lihat Detail</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article data-category="Seni" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="ukm-card bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Paduan Suara Mahasiswa</h2>
+              <span class="inline-flex shrink-0 rounded-full bg-tertiary-container text-on-tertiary-container px-3 py-1 font-label text-label-md" data-design-text-token="label-md">Seni</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Latihan teknik vokal, paduan suara klasik-kontemporer, dan pengisi acara resmi wisuda kampus.</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">64 Anggota</span>
+            <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
+              <span>Lihat Detail</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article data-category="Kerohanian" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="ukm-card bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">UKM Kerohanian Islam</h2>
+              <span class="inline-flex shrink-0 rounded-full bg-warning-container text-on-warning-container px-3 py-1 font-label text-label-md" data-design-text-token="label-md">Kerohanian</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Kajian keislaman rutin, mentoring mahasiswa baru, dan pengelolaan kegiatan hari besar keagamaan.</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">150 Anggota</span>
+            <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
+              <span>Lihat Detail</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article data-category="Sosial" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="ukm-card bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">KSR PMI Unit Politeknik</h2>
+              <span class="inline-flex shrink-0 rounded-full bg-success-container text-on-success-container px-3 py-1 font-label text-label-md" data-design-text-token="label-md">Sosial</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Unit sukarelawan pertolongan pertama, donor darah kampus, dan bakti sosial masyarakat sekitar.</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">72 Anggota</span>
+            <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
+              <span>Lihat Detail</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+
+        <article data-category="Keilmuan" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="ukm-card bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md h-full">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-start justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Komunitas Riset &amp; IT</h2>
+              <span class="inline-flex shrink-0 rounded-full bg-primary-container text-on-primary-container px-3 py-1 font-label text-label-md" data-design-text-token="label-md">Keilmuan</span>
+            </div>
+            <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Pelatihan pemrograman web, keamanan siber, dan pengembangan aplikasi untuk kompetisi teknologi.</p>
+          </div>
+          <footer class="pt-gutter-sm border-t border-outline-variant flex items-center justify-between">
+            <span class="font-label text-label-md text-on-surface-variant tabular-nums" data-design-text-token="label-md">98 Anggota</span>
+            <a href="#" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline" data-design-text-token="label-lg">
+              <span>Lihat Detail</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant py-gutter-xl">
+      <div class="max-w-[1280px] mx-auto px-page-margin grid grid-cols-12 gap-gutter-lg items-start">
+        <div class="col-span-5 flex flex-col gap-gutter-xs">
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Portal Kemahasiswaan Politeknik</span>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Jl. Pendidikan Vokasi No. 12, Gedung Student Center Lt. 1 • kemahasiswaan@politeknik.ac.id
+          </p>
+        </div>
+        <div class="col-span-4 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Tautan Cepat</span>
+          <div class="flex flex-wrap gap-gutter-md font-body text-body-md text-on-surface-variant">
+            <a href="#" class="hover:text-primary" data-design-text-token="body-md">Beranda</a>
+            <a href="#" class="hover:text-primary" data-design-text-token="body-md">Direktori UKM</a>
+            <a href="#" class="hover:text-primary" data-design-text-token="body-md">Agenda</a>
+            <a href="#" class="hover:text-primary" data-design-text-token="body-md">Login Admin</a>
+          </div>
+        </div>
+        <div class="col-span-3 text-right">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">© 2026 Bagian Kemahasiswaan Politeknik</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const buttons = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.ukm-card');
+    const searchInput = document.getElementById('ukm-search');
+    let activeCategory = 'Semua';
+
+    function applyFilter() {
+      const q = (searchInput.value || '').toLowerCase();
+      cards.forEach(card => {
+        const cat = card.getAttribute('data-category');
+        const text = card.textContent.toLowerCase();
+        const matchesCat = activeCategory === 'Semua' || cat === activeCategory;
+        const matchesSearch = text.includes(q);
+        card.classList.toggle('hidden', !(matchesCat && matchesSearch));
+      });
+    }
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeCategory = btn.getAttribute('data-filter');
+        buttons.forEach(b => {
+          const isActive = b === btn;
+          b.className = isActive
+            ? 'filter-btn rounded-full bg-primary text-on-primary px-gutter-md py-2 font-label text-label-md transition-colors duration-state-change'
+            : 'filter-btn rounded-full bg-surface-container-low text-on-surface-variant border border-outline-variant px-gutter-md py-2 font-label text-label-md hover:bg-surface-container transition-colors duration-state-change';
+        });
+        applyFilter();
+      });
+    });
+
+    searchInput.addEventListener('input', applyFilter);
+  </script>
+</body>
+</html>

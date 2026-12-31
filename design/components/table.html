@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Table — Portal Kemahasiswaan Politeknik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-gutter-sm">Table</h1>
+    <p class="font-body text-body-md text-on-surface-variant">
+      Tabel terstruktur untuk menampilkan daftar UKM pada panel admin beserta kolom aksi Edit dan Hapus.
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">standard</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+      Tabel dasar dengan header kontras lembut dan padding baris yang nyaman dibaca.
+    </p>
+    <div>
+      <!-- COMPONENT: table-standard -->
+      <div
+        data-component-id="table-standard"
+        data-component-type="table"
+        data-component-variant="standard"
+        class="bg-surface-container-lowest rounded-lg border border-outline-variant overflow-x-auto"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low border-b border-outline-variant">
+            <tr>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                <span data-design-text-token="label-md">Nama UKM</span>
+              </th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                <span data-design-text-token="label-md">Kategori</span>
+              </th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                <span data-design-text-token="label-md">Ketua</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+              <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface">
+                <span data-design-text-token="body-md">UKM Robotika &amp; Otomasi</span>
+              </td>
+              <td class="px-gutter-md py-3.5 font-label text-label-md text-on-primary-container">
+                <span class="inline-flex rounded-full bg-primary-container px-2.5 py-0.5" data-design-text-token="label-md">Keilmuan</span>
+              </td>
+              <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface-variant">
+                <span data-design-text-token="body-md">Rizky Pratama</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">interactive</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+      Tabel interaktif untuk dashboard admin lengkap dengan kolom aksi Edit dan Hapus.
+    </p>
+    <div>
+      <!-- COMPONENT: table-interactive -->
+      <div
+        data-component-id="table-interactive"
+        data-component-type="table"
+        data-component-variant="interactive"
+        class="bg-surface-container-lowest rounded-lg border border-outline-variant overflow-x-auto"
+      >
+        <table class="w-full text-left border-collapse">
+          <thead class="bg-surface-container-low border-b border-outline-variant">
+            <tr>
+              <th scope="col" aria-sort="ascending" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                <span data-design-text-token="label-md">Nama UKM</span>
+              </th>
+              <th scope="col" aria-sort="none" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant">
+                <span data-design-text-token="label-md">Kategori</span>
+              </th>
+              <th scope="col" class="px-gutter-md py-3 font-label text-label-md text-on-surface-variant text-right">
+                <span data-design-text-token="label-md">Aksi</span>
+              </th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-outline-variant">
+            <tr class="hover:bg-surface-container-low/60 transition-colors duration-state-change">
+              <td class="px-gutter-md py-3.5 font-body text-body-md text-on-surface font-medium">
+                <span data-design-text-token="body-md">UKM Basket Politeknik</span>
+              </td>
+              <td class="px-gutter-md py-3.5 font-label text-label-md text-on-secondary-container">
+                <span class="inline-flex rounded-full bg-secondary-container px-2.5 py-0.5" data-design-text-token="label-md">Olahraga</span>
+              </td>
+              <td class="px-gutter-md py-3.5 text-right">
+                <div class="inline-flex items-center gap-gutter-sm">
+                  <button type="button" class="rounded-sm bg-surface-container-low border border-outline-variant px-3 py-1.5 font-label text-label-md text-on-surface hover:bg-surface-container">
+                    <span data-design-text-token="label-md">Edit</span>
+                  </button>
+                  <button type="button" class="rounded-sm bg-error-container px-3 py-1.5 font-label text-label-md text-on-error-container hover:opacity-90">
+                    <span data-design-text-token="label-md">Hapus</span>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+</body>
+</html>

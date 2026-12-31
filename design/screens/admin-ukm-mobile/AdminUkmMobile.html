@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Kelola UKM Mobile — Portal Kemahasiswaan Politeknik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-[390px] mx-auto bg-surface">
+
+    <!-- Mobile Admin Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="px-gutter-md h-16 flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">admin_panel_settings</span>
+          </div>
+          <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Admin UKM</span>
+        </div>
+        <a href="#" class="min-h-11 inline-flex items-center rounded-md bg-surface-container-low border border-outline-variant px-3.5 font-label text-label-md text-on-surface" data-design-text-token="label-md">Keluar</a>
+      </div>
+    </header>
+
+    <main class="flex-1 px-gutter-md py-gutter-lg flex flex-col gap-gutter-lg">
+
+      <div class="flex items-center justify-between gap-gutter-sm">
+        <h1 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Kelola UKM</h1>
+        <button type="button" onclick="document.getElementById('m-nama-ukm').focus()" class="min-h-11 inline-flex items-center gap-gutter-xs rounded-md bg-primary text-on-primary px-4 font-label text-label-md">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-md">Tambah</span>
+        </button>
+      </div>
+
+      <!-- Tabel UKM (Scrollable Horizontal pada Mobile) -->
+      <section class="flex flex-col gap-gutter-xs">
+        <p class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Geser tabel ke samping untuk melihat semua kolom →</p>
+        <div class="bg-surface-container-lowest rounded-lg border border-outline-variant overflow-x-auto">
+          <table class="w-full min-w-[580px] text-left border-collapse">
+            <thead class="bg-surface-container-low border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-3 py-3 font-label text-label-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="label-sm">UKM</span></th>
+                <th scope="col" class="px-3 py-3 font-label text-label-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="label-sm">Kategori</span></th>
+                <th scope="col" class="px-3 py-3 font-label text-label-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="label-sm">Ketua</span></th>
+                <th scope="col" class="px-3 py-3 font-label text-label-sm text-on-surface-variant whitespace-nowrap"><span data-design-text-token="label-sm">Kontak</span></th>
+                <th scope="col" class="px-3 py-3 font-label text-label-sm text-on-surface-variant text-right whitespace-nowrap"><span data-design-text-token="label-sm">Aksi</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr>
+                <td class="px-3 py-3 font-title text-label-lg text-on-surface whitespace-nowrap"><span data-design-text-token="label-lg">UKM Robotika</span></td>
+                <td class="px-3 py-3 whitespace-nowrap"><span class="rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Keilmuan</span></td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-md">Rizky Pratama</span></td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="body-md">0812-3456-7890</span></td>
+                <td class="px-3 py-3 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" class="min-h-11 inline-flex items-center rounded-sm bg-surface-container-low border border-outline-variant px-3 font-label text-label-md text-on-surface"><span data-design-text-token="label-md">Edit</span></button>
+                    <button type="button" class="min-h-11 inline-flex items-center rounded-sm bg-error-container px-3 font-label text-label-md text-on-error-container"><span data-design-text-token="label-md">Hapus</span></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-3 py-3 font-title text-label-lg text-on-surface whitespace-nowrap"><span data-design-text-token="label-lg">UKM Basket</span></td>
+                <td class="px-3 py-3 whitespace-nowrap"><span class="rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Olahraga</span></td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-md">Dimas Saputra</span></td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="body-md">0813-9876-5432</span></td>
+                <td class="px-3 py-3 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" class="min-h-11 inline-flex items-center rounded-sm bg-surface-container-low border border-outline-variant px-3 font-label text-label-md text-on-surface"><span data-design-text-token="label-md">Edit</span></button>
+                    <button type="button" class="min-h-11 inline-flex items-center rounded-sm bg-error-container px-3 font-label text-label-md text-on-error-container"><span data-design-text-token="label-md">Hapus</span></button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="px-3 py-3 font-title text-label-lg text-on-surface whitespace-nowrap"><span data-design-text-token="label-lg">Paduan Suara</span></td>
+                <td class="px-3 py-3 whitespace-nowrap"><span class="rounded-full bg-tertiary-container text-on-tertiary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Seni</span></td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-variant whitespace-nowrap"><span data-design-text-token="body-md">Nadia Putri</span></td>
+                <td class="px-3 py-3 font-body text-body-md text-on-surface-variant tabular-nums whitespace-nowrap"><span data-design-text-token="body-md">0856-1122-3344</span></td>
+                <td class="px-3 py-3 text-right whitespace-nowrap">
+                  <div class="inline-flex items-center gap-gutter-xs">
+                    <button type="button" class="min-h-11 inline-flex items-center rounded-sm bg-surface-container-low border border-outline-variant px-3 font-label text-label-md text-on-surface"><span data-design-text-token="label-md">Edit</span></button>
+                    <button type="button" class="min-h-11 inline-flex items-center rounded-sm bg-error-container px-3 font-label text-label-md text-on-error-container"><span data-design-text-token="label-md">Hapus</span></button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Form Tambah UKM -->
+      <section class="bg-surface-container-lowest rounded-lg border border-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Form Tambah UKM</h2>
+        <form class="flex flex-col gap-gutter-sm" onsubmit="return false;">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Nama UKM</span>
+            <input id="m-nama-ukm" type="text" placeholder="Contoh: UKM Fotografi" class="w-full min-h-11 rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kategori</span>
+            <select class="w-full min-h-11 rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface">
+              <option>Olahraga</option>
+              <option>Seni</option>
+              <option>Keilmuan</option>
+              <option>Kerohanian</option>
+              <option>Sosial</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Nama Ketua</span>
+            <input type="text" placeholder="Nama lengkap ketua" class="w-full min-h-11 rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface">
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Kontak</span>
+            <input type="text" placeholder="08xx-xxxx-xxxx" class="w-full min-h-11 rounded-md border border-outline-variant bg-surface-container-lowest px-3 py-2 font-body text-body-md text-on-surface">
+          </label>
+          <button type="submit" class="w-full min-h-11 inline-flex items-center justify-center rounded-md bg-primary text-on-primary px-gutter-md py-3 font-label text-label-lg mt-1">
+            <span data-design-text-token="label-lg">Simpan Data UKM</span>
+          </button>
+        </form>
+      </section>
+
+    </main>
+
+  </div>
+</body>
+</html>

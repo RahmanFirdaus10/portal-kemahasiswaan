@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Agenda Kegiatan — Portal Kemahasiswaan Politeknik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Navbar (Shell Parity) -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-page-margin h-16 flex items-center justify-between gap-gutter-lg">
+        <a href="#" class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-md bg-primary text-on-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">school</span>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Kemahasiswaan</span>
+            <span class="font-label text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Politeknik Negeri</span>
+          </div>
+        </a>
+
+        <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Navigasi utama">
+          <a href="#" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Beranda</a>
+          <a href="#" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change py-1" data-design-text-token="label-lg">Direktori UKM</a>
+          <a href="#" class="font-label text-label-lg text-primary border-b-2 border-primary py-1" data-design-text-token="label-lg">Agenda</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm shrink-0">
+          <a
+            href="#"
+            data-component-id="button-secondary"
+            data-component-type="button"
+            data-component-variant="secondary"
+            class="inline-flex shrink-0 whitespace-nowrap items-center justify-center gap-gutter-xs rounded-md bg-surface-container-lowest text-primary border border-outline-variant px-gutter-md py-2 font-label text-label-lg transition-colors duration-state-change hover:bg-primary-container/40"
+          >
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-lg">Login Admin</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-[1280px] mx-auto px-page-margin py-section w-full flex flex-col gap-gutter-xl">
+
+      <!-- Page Header + Filter UKM -->
+      <section class="flex items-end justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-sm">
+          <h1 class="font-headline text-headline-lg text-on-surface" data-design-text-token="headline-lg">Agenda Kegiatan Mahasiswa</h1>
+          <p class="font-body text-body-lg text-on-surface-variant max-w-prose" data-design-text-token="body-lg">
+            Jadwal kegiatan, lokakarya, dan perlombaan dari seluruh Unit Kegiatan Mahasiswa Politeknik.
+          </p>
+        </div>
+
+        <label class="flex flex-col gap-gutter-xs w-72">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Filter berdasarkan UKM</span>
+          <select id="ukm-filter" class="rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-2 focus:ring-primary/20">
+            <option value="Semua">Semua UKM</option>
+            <option value="UKM Robotika & Otomasi">UKM Robotika &amp; Otomasi</option>
+            <option value="KSR PMI Unit Politeknik">KSR PMI Unit Politeknik</option>
+            <option value="UKM Basket Politeknik">UKM Basket Politeknik</option>
+            <option value="Paduan Suara Mahasiswa">Paduan Suara Mahasiswa</option>
+          </select>
+        </label>
+      </section>
+
+      <!-- Daftar Kegiatan -->
+      <section class="flex flex-col gap-gutter-md" id="agenda-list">
+        <article data-ukm="UKM Robotika & Otomasi" class="agenda-item bg-surface-container-lowest rounded-xl border border-outline-variant p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-lg">
+            <div class="w-24 h-24 shrink-0 rounded-lg bg-primary-container text-on-primary-container flex flex-col items-center justify-center">
+              <span class="font-mono text-headline-lg tabular-nums leading-none" data-design-text-token="headline-lg">18</span>
+              <span class="font-label text-label-md uppercase" data-design-text-token="label-md">Mei 2026</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="inline-flex self-start rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">UKM Robotika &amp; Otomasi</span>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Workshop Dasar Mikrokontroler ESP32</h2>
+              <div class="flex items-center gap-gutter-lg font-body text-body-md text-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs tabular-nums" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">schedule</span>
+                  09.00 – 12.00 WIB
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span>
+                  Lab Mekatronika 2
+                </span>
+              </div>
+            </div>
+          </div>
+          <a href="#" class="rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-2 font-label text-label-lg text-primary hover:bg-primary-container/40" data-design-text-token="label-lg">Detail UKM</a>
+        </article>
+
+        <article data-ukm="KSR PMI Unit Politeknik" class="agenda-item bg-surface-container-lowest rounded-xl border border-outline-variant p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-lg">
+            <div class="w-24 h-24 shrink-0 rounded-lg bg-primary-container text-on-primary-container flex flex-col items-center justify-center">
+              <span class="font-mono text-headline-lg tabular-nums leading-none" data-design-text-token="headline-lg">22</span>
+              <span class="font-label text-label-md uppercase" data-design-text-token="label-md">Mei 2026</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="inline-flex self-start rounded-full bg-success-container text-on-success-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">KSR PMI Unit Politeknik</span>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Aksi Donor Darah &amp; Cek Kesehatan Gratis</h2>
+              <div class="flex items-center gap-gutter-lg font-body text-body-md text-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs tabular-nums" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">schedule</span>
+                  08.30 – 14.00 WIB
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span>
+                  Aula Gedung Utama
+                </span>
+              </div>
+            </div>
+          </div>
+          <a href="#" class="rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-2 font-label text-label-lg text-primary hover:bg-primary-container/40" data-design-text-token="label-lg">Detail UKM</a>
+        </article>
+
+        <article data-ukm="UKM Basket Politeknik" class="agenda-item bg-surface-container-lowest rounded-xl border border-outline-variant p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-lg">
+            <div class="w-24 h-24 shrink-0 rounded-lg bg-primary-container text-on-primary-container flex flex-col items-center justify-center">
+              <span class="font-mono text-headline-lg tabular-nums leading-none" data-design-text-token="headline-lg">29</span>
+              <span class="font-label text-label-md uppercase" data-design-text-token="label-md">Mei 2026</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="inline-flex self-start rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">UKM Basket Politeknik</span>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Turnamen Basket Antar Jurusan Politeknik</h2>
+              <div class="flex items-center gap-gutter-lg font-body text-body-md text-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs tabular-nums" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">schedule</span>
+                  15.30 – 19.00 WIB
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span>
+                  GOR Politeknik
+                </span>
+              </div>
+            </div>
+          </div>
+          <a href="#" class="rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-2 font-label text-label-lg text-primary hover:bg-primary-container/40" data-design-text-token="label-lg">Detail UKM</a>
+        </article>
+
+        <article data-ukm="Paduan Suara Mahasiswa" class="agenda-item bg-surface-container-lowest rounded-xl border border-outline-variant p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-lg">
+          <div class="flex items-center gap-gutter-lg">
+            <div class="w-24 h-24 shrink-0 rounded-lg bg-primary-container text-on-primary-container flex flex-col items-center justify-center">
+              <span class="font-mono text-headline-lg tabular-nums leading-none" data-design-text-token="headline-lg">04</span>
+              <span class="font-label text-label-md uppercase" data-design-text-token="label-md">Jun 2026</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="inline-flex self-start rounded-full bg-tertiary-container text-on-tertiary-container px-2.5 py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Paduan Suara Mahasiswa</span>
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Konser Mini Harmoni Vokasi</h2>
+              <div class="flex items-center gap-gutter-lg font-body text-body-md text-on-surface-variant">
+                <span class="inline-flex items-center gap-gutter-xs tabular-nums" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">schedule</span>
+                  18.30 – 21.00 WIB
+                </span>
+                <span class="inline-flex items-center gap-gutter-xs" data-design-text-token="body-md">
+                  <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">location_on</span>
+                  Auditorium Gedung B
+                </span>
+              </div>
+            </div>
+          </div>
+          <a href="#" class="rounded-md bg-surface-container-low border border-outline-variant px-gutter-md py-2 font-label text-label-lg text-primary hover:bg-primary-container/40" data-design-text-token="label-lg">Detail UKM</a>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Footer (Shell Parity) -->
+    <footer class="bg-surface-container-lowest border-t border-outline-variant py-gutter-xl">
+      <div class="max-w-[1280px] mx-auto px-page-margin grid grid-cols-12 gap-gutter-lg items-start">
+        <div class="col-span-5 flex flex-col gap-gutter-xs">
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Portal Kemahasiswaan Politeknik</span>
+          <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+            Jl. Pendidikan Vokasi No. 12, Gedung Student Center Lt. 1 • kemahasiswaan@politeknik.ac.id
+          </p>
+        </div>
+        <div class="col-span-4 flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Tautan Cepat</span>
+          <div class="flex flex-wrap gap-gutter-md font-body text-body-md text-on-surface-variant">
+            <a href="#" class="hover:text-primary" data-design-text-token="body-md">Beranda</a>
+            <a href="#" class="hover:text-primary" data-design-text-token="body-md">Direktori UKM</a>
+            <a href="#" class="hover:text-primary" data-design-text-token="body-md">Agenda</a>
+            <a href="#" class="hover:text-primary" data-design-text-token="body-md">Login Admin</a>
+          </div>
+        </div>
+        <div class="col-span-3 text-right">
+          <span class="font-label text-label-md text-on-surface-variant" data-design-text-token="label-md">© 2026 Bagian Kemahasiswaan Politeknik</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const select = document.getElementById('ukm-filter');
+    const items = document.querySelectorAll('.agenda-item');
+    select.addEventListener('change', () => {
+      const val = select.value;
+      items.forEach(item => {
+        item.classList.toggle('hidden', val !== 'Semua' && item.getAttribute('data-ukm') !== val);
+      });
+    });
+  </script>
+</body>
+</html>

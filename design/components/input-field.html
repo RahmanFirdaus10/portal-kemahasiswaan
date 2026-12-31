@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Input Field — Portal Kemahasiswaan Politeknik</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="../tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Mulish:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface p-gutter-xl max-w-5xl mx-auto font-body">
+
+  <header class="mb-section">
+    <h1 class="font-headline text-headline-lg text-on-surface mb-gutter-sm">Input Field</h1>
+    <p class="font-body text-body-md text-on-surface-variant">
+      Kolom input teks, pencarian, dan autentikasi untuk direktori UKM, login admin, serta formulir pengelolaan data.
+    </p>
+  </header>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">text</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+      Input teks standar dengan label yang jelas dan teks bantuan di bawahnya.
+    </p>
+    <div class="max-w-md">
+      <!-- COMPONENT: input-field-text -->
+      <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Nama UKM</span>
+        <input
+          type="text"
+          placeholder="Contoh: UKM Fotografi Lensa"
+          aria-describedby="input-field-text-1-hint"
+          class="w-full rounded-md border border-outline-variant bg-surface-container-lowest px-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
+        >
+        <span id="input-field-text-1-hint" class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Gunakan nama resmi yang terdaftar di bagian kemahasiswaan.</span>
+      </label>
+    </div>
+  </section>
+
+  <section class="mb-section">
+    <h2 class="font-headline text-headline-md text-on-surface mb-gutter-xs">with-icon</h2>
+    <p class="font-body text-body-md text-on-surface-variant mb-gutter-lg">
+      Input dengan ikon di sisi kiri, digunakan pada kolom pencarian UKM atau kolom email/kata sandi login admin.
+    </p>
+    <div class="max-w-md flex flex-col gap-gutter-lg">
+      <!-- COMPONENT: input-field-icon -->
+      <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email Admin</span>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">mail</span>
+          <input
+            type="email"
+            placeholder="admin@politeknik.ac.id"
+            inputmode="email"
+            class="w-full rounded-md border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
+          >
+        </div>
+        <span class="font-body text-label-md text-on-surface-variant" data-design-text-token="label-md">Gunakan akun email resmi pengelola kemahasiswaan.</span>
+      </label>
+
+      <!-- COMPONENT: input-field-search -->
+      <label data-component-id="input-field-search" data-component-type="input-field" data-component-variant="search" class="flex flex-col gap-gutter-xs">
+        <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Cari UKM</span>
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[20px] text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input
+            type="search"
+            placeholder="Cari nama UKM, minat, atau kegiatan..."
+            class="w-full rounded-md border border-outline-variant bg-surface-container-lowest pl-10 pr-gutter-md py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-variant/70 focus:border-primary focus:ring-2 focus:ring-primary/20"
+          >
+        </div>
+      </label>
+    </div>
+  </section>
+
+</body>
+</html>
