@@ -2,25 +2,63 @@
 @section('title', 'Admin Agenda')
 
 @section('admin')
-<div class="mb-4 flex items-center justify-between">
-    <h1 class="text-2xl font-bold">Agenda</h1>
-    <a href="{{ route('admin.events.create') }}" class="btn">Tambah</a>
+<div class="flex flex-wrap items-center justify-between gap-4">
+    <div class="min-w-0">
+        <h1 class="font-headline text-headline-md text-on-surface sm:text-headline-lg">Agenda Kegiatan</h1>
+        <p class="mt-1 font-body text-body-md text-on-surface-variant">
+            Kelola jadwal kegiatan dari setiap Unit Kegiatan Mahasiswa.
+        </p>
+    </div>
+    <a href="{{ route('admin.events.create') }}" class="btn shrink-0 whitespace-nowrap">
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+        </svg>
+        <span>Tambah Agenda</span>
+    </a>
 </div>
-<div class="card overflow-x-auto">
-    <table class="w-full text-left text-sm">
-        <thead><tr><th class="p-2">Judul</th><th class="p-2">Waktu</th><th class="p-2">Aksi</th></tr></thead>
-        <tbody>
-            @forelse ($events as $item)
-                <tr class="border-t">
-                    <td class="p-2">{{ $item->title }}</td>
-                    <td class="p-2">{{ $item->starts_at->format('d/m/Y H:i') }}</td>
-                    <td class="p-2">@include('partials.actions', ['edit' => route('admin.events.edit', $item), 'delete' => route('admin.events.destroy', $item)])</td>
+
+<div class="flex flex-col gap-2">
+    <p class="font-label text-label-sm text-on-surface-variant md:hidden">Geser tabel ke samping untuk melihat semua kolom &rarr;</p>
+    <div class="overflow-x-auto rounded-xl border border-outline-variant bg-surface-container-lowest">
+        <table class="w-full min-w-[600px] border-collapse text-left">
+            <thead class="border-b border-outline-variant bg-surface-container-low">
+                <tr>
+                    <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">Judul</th>
+                    <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">UKM</th>
+                    <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">Waktu</th>
+                    <th scope="col" class="px-4 py-3.5 font-label text-label-md text-on-surface-variant">Lokasi</th>
+                    <th scope="col" class="px-4 py-3.5 text-right font-label text-label-md text-on-surface-variant">Aksi</th>
                 </tr>
-            @empty
-                <tr><td colspan="3" class="p-2">Belum ada data.</td></tr>
-            @endforelse
-        </tbody>
-    </table>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+                @forelse ($events as $item)
+                    <tr class="transition-colors duration-150 hover:bg-surface-container-low/60">
+                        <td class="px-4 py-4 font-title text-title-md text-on-surface">{{ $item->title }}</td>
+                        <td class="whitespace-nowrap px-4 py-4">
+                            <span class="badge bg-primary-container text-on-primary-container">{{ $item->club->name ?? '-' }}</span>
+                        </td>
+                        <td class="whitespace-nowrap px-4 py-4 font-mono text-mono-md text-on-surface-variant tabular-nums">
+                            {{ $item->starts_at->format('d/m/Y H:i') }}
+                        </td>
+                        <td class="px-4 py-4 font-body text-body-md text-on-surface-variant">{{ $item->location }}</td>
+                        <td class="whitespace-nowrap px-4 py-4 text-right">
+                            @include('partials.actions', [
+                                'edit' => route('admin.events.edit', $item),
+                                'delete' => route('admin.events.destroy', $item),
+                            ])
+                        </td>
+                    </tr>
+                @empty
+                    <tr>
+                        <td colspan="5" class="px-4 py-8 text-center font-body text-body-md text-on-surface-variant">Belum ada data.</td>
+                    </tr>
+                @endforelse
+            </tbody>
+        </table>
+    </div>
 </div>
-<div class="mt-4">{{ $events->links() }}</div>
+
+@if ($events->hasPages())
+    <div class="overflow-x-auto">{{ $events->links() }}</div>
+@endif
 @endsection
